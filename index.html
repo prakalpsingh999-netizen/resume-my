@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Portfolio | Data Engineer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <header class="card hero-card">
+            <div class="profile-container">
+                <img src="profile.jpg" alt="Profile" class="profile-img">
+                <div class="status-dot"></div>
+            </div>
+            <div class="hero-text">
+                <h1>Prakalp Pratap Singh</h1>
+                <p class="subtitle">3rd Year B.Tech @ MUJ | Data Engineering</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <span class="badminton-badge"><i class="fas fa-shuttlecock"></i> Varsity Badminton</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+            <section class="card tile">
+                <h3 class="tile-header"><i class="fas fa-bolt"></i> Tech Stack</h3>
+                <div class="filter-pills">
+                    <button class="pill active" onclick="filterSkills('all', this)">All</button>
+                    <button class="pill" onclick="filterSkills('data', this)">Data</button>
+                    <button class="pill" onclick="filterSkills('vision', this)">Vision</button>
+                </div>
+                <div class="skills-container" id="skillsGrid">
+                    <div class="skill-tag data">Apache Spark</div>
+                    <div class="skill-tag vision">OpenCV</div>
+                    <div class="skill-tag data">NoSQL / Firebase</div>
+                    <div class="skill-tag vision">Digital Image Proc.</div>
+                </div>
+            </section>
+
+            <section class="card tile">
+                <h3 class="tile-header"><i class="fab fa-git-alt"></i> Live Projects</h3>
+                <div id="repo-container" class="repo-stream">
+                    <div class="pulse-loader"></div>
+                </div>
+            </section>
+        </div>
+
+        <section class="card contact-tile">
+            <h3 class="tile-header"><i class="fas fa-database"></i> Database Contact Sync</h3>
+            <form id="contactForm" class="interactive-form">
+                <div class="input-group">
+                    <input type="text" id="name" placeholder="Name" required>
+                    <input type="email" id="email" placeholder="Email" required>
+                </div>
+                <textarea id="message" placeholder="Start a conversation..." required></textarea>
+                <button type="submit" class="glow-button">Push to Cloud</button>
+            </form>
+        </section>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore-compat.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
